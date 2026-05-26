@@ -1,0 +1,13 @@
+[workspace]
+members = [
+    "contracts/relief",
+]
+resolver = "2"
+
+[profile.release]
+overflow-checks = true
+opt-level = "z"
+debug = false
+panic = "abort"
+lto = true
+optimize = "size"

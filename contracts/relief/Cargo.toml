@@ -1,0 +1,22 @@
+[package]
+name = "barangay_relief_ledger"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+soroban-sdk = "23.0.2"
+
+[dev-dependencies]
+soroban-sdk = { version = "23.0.2", features = ["testutils"] }
+
+[profile.release]
+overflow-checks = true
+opt-level = "z"
+debug = false
+panic = "abort"
+lto = true
+optimize = "size"
